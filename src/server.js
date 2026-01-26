@@ -1,15 +1,18 @@
-require("dotenv").config();
-const app = require("./app");
-const express = require("express");
-const connectDB = require("./config/db");
+import dotenv from "dotenv";
+dotenv.config();
 
-// Connect to the database
+import express from "express";
+import app from "./app.js";
+import connectDB from "./config/db.js";
+
+// Connect DB
 connectDB();
+
+// Middleware
 app.use(express.json());
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
-
-//mongodb+srv://kaurpalakpreet6_db_user:pTMGIp6FSiHInkoX@cluster0.cylyn2j.mongodb.net/?appName=Cluster0

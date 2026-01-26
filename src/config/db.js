@@ -1,15 +1,13 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(
-      "mongodb+srv://kaurpalakpreet6_db_user:pTMGIp6FSiHInkoX@cluster0.cylyn2j.mongodb.net/?appName=Cluster0"
-    );
-    console.log("MongoDB connected 💙");
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("✅ MongoDB connected");
   } catch (error) {
-    console.error("Database connection failed:", error);
+    console.error("❌ MongoDB error:", error.message);
     process.exit(1);
   }
 };
 
-module.exports = connectDB;
+export default connectDB;

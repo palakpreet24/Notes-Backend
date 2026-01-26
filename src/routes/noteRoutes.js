@@ -1,6 +1,7 @@
-const express = require("express");
+import express from "express";
+import Note from "../models/Note.js";
+
 const router = express.Router();
-const Note = require("../models/Note");
 
 // POST - Save note
 router.post("/", async (req, res) => {
@@ -66,6 +67,4 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-
-
-module.exports = router;
+export default router;
